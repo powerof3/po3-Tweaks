@@ -24,7 +24,8 @@ namespace Fixes::ReapplyAddedSpells
 						applier.flags = (applier.flags & 0xF9) | 1;
 					}
 
-					for (const auto& spell : actor->addedSpells) {
+					const std::vector<RE::SpellItem*> addedSpells(actor->addedSpells.begin(), actor->addedSpells.end());
+					for (const auto& spell : addedSpells) {
 						if (spell && applier(spell) == RE::BSContainer::ForEachResult::kStop) {
 							break;
 						}
@@ -54,7 +55,8 @@ namespace Fixes::ReapplyAddedSpells
 				if (actor && !actor->IsPlayerRef() && !actor->addedSpells.empty()) {
 					if (const auto magicTarget = actor->GetMagicTarget()) {
 						auto handle = RE::ActorHandle{};
-						for (const auto& spell : actor->addedSpells) {
+						const std::vector<RE::SpellItem*> addedSpells(actor->addedSpells.begin(), actor->addedSpells.end());
+						for (const auto& spell : addedSpells) {
 							if (spell && spell->IsPermanent()) {
 								magicTarget->DispelEffect(spell, handle);
 							}
@@ -114,7 +116,8 @@ namespace Fixes::ReapplyNoDeathDispelSpells
 				}
 
 				if (Settings::GetSingleton()->GetFixes().addedSpell) {
-					for (const auto& spell : a_actor->addedSpells) {
+					const std::vector<RE::SpellItem*> addedSpells(a_actor->addedSpells.begin(), a_actor->addedSpells.end());
+					for (const auto& spell : addedSpells) {
 						if (spell && has_no_death_dispel(*spell) && applier(spell) == RE::BSContainer::ForEachResult::kStop) {
 							break;
 						}
